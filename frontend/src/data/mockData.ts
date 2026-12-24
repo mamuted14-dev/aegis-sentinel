@@ -1,0 +1,126 @@
+import type { Tenant, EndpointAsset, VulnerabilityItem, SecurityAlert } from '../types/dashboard';
+
+export const TENANTS: Tenant[] = [
+  {
+    id: 'tenant-alfa',
+    name: 'Example Clinic',
+    sector: 'Saúde (NIS2 / RGPD)',
+    maintenanceWindow: 'Sexta-feira, 21:00 - 23:00',
+    autoRebootAllowed: false,
+  },
+  {
+    id: 'tenant-beta',
+    name: 'Demo Logistics',
+    sector: 'Transportes & Armazém',
+    maintenanceWindow: 'Domingo, 02:00 - 05:00',
+    autoRebootAllowed: true,
+  },
+];
+
+export const INITIAL_ENDPOINTS: EndpointAsset[] = [
+  {
+    id: 'ep-01',
+    tenantId: 'tenant-alfa',
+    hostname: 'ALFA-RECECAO-01',
+    os: 'Windows 11 Pro',
+    ipAddress: '192.0.2.21',
+    status: 'online',
+    pendingPatches: 2,
+    criticalCves: 1,
+    lastSeen: 'Há 18 seg',
+    ring: 'Pilot (Canary)',
+  },
+  {
+    id: 'ep-02',
+    tenantId: 'tenant-alfa',
+    hostname: 'ALFA-SRV-GESTAO',
+    os: 'Windows Server 2022',
+    ipAddress: '192.0.2.10',
+    status: 'online',
+    pendingPatches: 0,
+    criticalCves: 0,
+    lastSeen: 'Há 9 seg',
+    ring: 'Production',
+  },
+  {
+    id: 'ep-03',
+    tenantId: 'tenant-beta',
+    hostname: 'MINHO-ERP-DB',
+    os: 'Ubuntu 24.04 LTS',
+    ipAddress: '198.51.100.15',
+    status: 'online',
+    pendingPatches: 1,
+    criticalCves: 1,
+    lastSeen: 'Há 12 seg',
+    ring: 'Production',
+  },
+  {
+    id: 'ep-04',
+    tenantId: 'tenant-beta',
+    hostname: 'MINHO-PORTATIL-07',
+    os: 'Windows 11 Pro',
+    ipAddress: '198.51.100.84',
+    status: 'online',
+    pendingPatches: 1,
+    criticalCves: 0,
+    lastSeen: 'Há 25 seg',
+    ring: 'Pilot (Canary)',
+  },
+];
+
+export const INITIAL_CVES: VulnerabilityItem[] = [
+  {
+    cveId: 'CVE-2026-21840',
+    tenantId: 'tenant-alfa',
+    hostname: 'ALFA-RECECAO-01',
+    packageName: 'Google Chrome (winget)',
+    currentVersion: '132.0.6834.83',
+    fixedVersion: '133.0.6943.54',
+    severity: 'CRITICAL',
+    isKev: true,
+    status: 'open',
+  },
+  {
+    cveId: 'CVE-2026-19402',
+    tenantId: 'tenant-beta',
+    hostname: 'MINHO-ERP-DB',
+    packageName: 'openssl (apt)',
+    currentVersion: '3.0.13-0ubuntu3.1',
+    fixedVersion: '3.0.13-0ubuntu3.5',
+    severity: 'CRITICAL',
+    isKev: false,
+    status: 'open',
+  },
+  {
+    cveId: 'CVE-2026-17110',
+    tenantId: 'tenant-beta',
+    hostname: 'MINHO-PORTATIL-07',
+    packageName: '7-Zip (winget)',
+    currentVersion: '24.08',
+    fixedVersion: '25.01',
+    severity: 'HIGH',
+    isKev: false,
+    status: 'open',
+  },
+];
+
+export const INITIAL_ALERTS: SecurityAlert[] = [
+  {
+    id: 'alt-01',
+    tenantId: 'tenant-alfa',
+    timestamp: 'Hoje, 14:12',
+    hostname: 'ALFA-SRV-GESTAO',
+    ruleTitle: 'Tentativa de Brute-Force RDP (18 falhas em 30s)',
+    actionTaken: 'IP 203.0.113.44 bloqueado na Firewall local (netsh)',
+    severity: 'critical',
+  },
+  {
+    id: 'alt-02',
+    tenantId: 'tenant-beta',
+    timestamp: 'Ontem, 23:41',
+    hostname: 'MINHO-ERP-DB',
+    ruleTitle: 'Ligação detetada na Porta-Isca SSH (2222)',
+    actionTaken: 'IP 198.51.100.99 banido automaticamente (nftables)',
+    severity: 'high',
+  },
+];
